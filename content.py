@@ -1,0 +1,88 @@
+"""All page copy. Edit text here, then push."""
+NAV = ["intro","photos","menu","reviews","location","contact"]
+T = {
+"en": dict(
+ dir="ltr", locale="en_US", label="English",
+ title="Persian Restaurant in San Blas, Cusco | Bah Bah Persian Garden",
+ desc="Persian-inspired, mainly vegetarian food in a garden courtyard in San Blas, Cusco. Stews, lentil kabab, saffron desserts and tea. Open daily. Reserve on WhatsApp.",
+ nav=["Introduction","Photos","Menu","Reviews","Location","Contact"], skip="Skip to content",
+ h1="A Persian garden in San Blas, Cusco", lead="Persian-inspired, mainly vegetarian food, cooked by chef JJ. Come for slow stews, saffron, rose water and a pot of cardamom tea.",
+ reserve="Reserve on WhatsApp", seemenu="Read the menu", directions="Get directions", hours_short="Every day, 8 am to 3 pm and 5 to 10 pm",
+ intro_h="Come in through the blue door", intro=[
+  "Behind the door at Carmen Alto 197 is a covered courtyard with climbing plants, patterned tablecloths and Persian music.",
+  "The name is what Persians say when something is a delight: bah bah. Our owner, Jahanshah Javid, known as JJ, is a vegetarian chef.",
+  "The cooking is inspired by Iran and adapted to Peru. Almost everything is vegetarian, with lentils, beans and soy in place of meat. The one exception is a tuna sandwich."],
+ sweets_h="Saffron, rose water and dates", sweets="Try Sholeh Zard, a saffron rice dessert made with imported saffron and rose water, Ranginak date truffles, Kolompeh cookies, or Afsaneh's date and walnut cake.",
+ photos_h="Inside the garden", prev="Previous photo", next="Next photo",
+ alts=dict(garden="Garden seating at Bah Bah with climbing plants, string lights and colorful garlands",table="Dining table with a paisley tablecloth facing the counter and blue door",counter="Counter with a copper samovar and fresh flowers",stairs="Table beside the plants and staircase inside Bah Bah",door="The blue entrance door at Carmen Alto 197, San Blas"),
+ menu_h="Menu", menu_note="Prices in Peruvian soles (S/).", daily="Daily menu", pdf="Download the menu (PDF)", back="Previous page", fwd="Next page", jump="Menu sections", cover="Menu",
+ rev_h="What guests write on Google", rev_note="Excerpts from public Google reviews, in the original English. Rated 5.0 from 138 reviews on 28 November 2026.", rev_all="Read all reviews on Google",
+ faq_h="Before you visit", faq=[
+  ("Where is Bah Bah Persian Garden?","At Calle Carmen Alto 197, in the San Blas neighborhood of Cusco."),
+  ("When is it open?","Every day, from 8 am to 3 pm and from 5 pm to 10 pm."),
+  ("Is the food vegetarian?","Mainly. Everything on the menu is vegetarian except the tuna sandwich. Several dishes contain eggs, yogurt, cheese, butter or honey, so ask us about vegan choices."),
+  ("What is on the daily menu?","For S/ 40: Ash Reshteh soup, a main course, a side, lemonade, and Persian tea with dates and walnuts."),
+  ("How do I reserve a table?","Send a WhatsApp message to +51 914 674 782 with the day, time and number of guests."),
+  ("Can I have breakfast?","Yes. All breakfast items are available all day.")],
+ loc_h="Find us", loc="A blue door with the number 197. The sign on the door reads La Casa de Carmen.", showmap="Show the map", maptitle="Map showing Bah Bah Persian Garden",
+ contact_h="Contact", addr_l="Address", hours_l="Hours", wa_l="Phone and WhatsApp", mail_l="Email", social_l="Follow us", rights="Cusco, Peru"),
+"es": dict(
+ dir="ltr", locale="es_PE", label="Español",
+ title="Restaurante persa en San Blas, Cusco | Bah Bah Persian Garden",
+ desc="Comida de inspiración persa, principalmente vegetariana, en un patio jardín de San Blas, Cusco. Guisos, kabab de lentejas, postres con azafrán y té. Abierto todos los días.",
+ nav=["Presentación","Fotos","Carta","Reseñas","Ubicación","Contacto"], skip="Ir al contenido",
+ h1="Un jardín persa en San Blas, Cusco", lead="Comida de inspiración persa, principalmente vegetariana, preparada por el chef JJ. Guisos a fuego lento, azafrán, agua de rosas y té con cardamomo.",
+ reserve="Reservar por WhatsApp", seemenu="Ver la carta", directions="Cómo llegar", hours_short="Todos los días, de 8:00 a 15:00 y de 17:00 a 22:00",
+ intro_h="Entra por la puerta azul", intro=[
+  "Detrás de la puerta de Carmen Alto 197 hay un patio techado con enredaderas, manteles estampados y música persa.",
+  "El nombre es lo que dicen los persas cuando algo es una delicia: bah bah. El dueño, Jahanshah Javid, conocido como JJ, es un chef vegetariano.",
+  "La cocina se inspira en Irán y se adapta al Perú. Casi todo es vegetariano, con lentejas, frijoles y soya en lugar de carne. La única excepción es un sándwich de atún."],
+ sweets_h="Azafrán, agua de rosas y dátiles", sweets="Prueba el Sholeh Zard, un postre de arroz con azafrán y agua de rosas importados, las trufas de dátil Ranginak, las galletas Kolompeh o la torta de dátiles y nueces de Afsaneh.",
+ photos_h="Dentro del jardín", prev="Foto anterior", next="Foto siguiente",
+ alts=dict(garden="Mesas en el jardín de Bah Bah con enredaderas, luces y guirnaldas de colores",table="Mesa con mantel de motivos paisley frente a la barra y la puerta azul",counter="Barra con un samovar de cobre y flores frescas",stairs="Mesa junto a las plantas y la escalera de Bah Bah",door="La puerta azul de entrada en Carmen Alto 197, San Blas"),
+ menu_h="Carta", menu_note="Precios en soles (S/).", daily="Menú del día", pdf="Descargar la carta (PDF)", back="Página anterior", fwd="Página siguiente", jump="Secciones de la carta", cover="Carta",
+ rev_h="Lo que escriben en Google", rev_note="Fragmentos de reseñas públicas de Google, en su inglés original. Calificación 5,0 con 138 reseñas al 28 de noviembre de 2026.", rev_all="Leer todas las reseñas en Google",
+ faq_h="Antes de venir", faq=[
+  ("¿Dónde está Bah Bah Persian Garden?","En la calle Carmen Alto 197, barrio de San Blas, Cusco."),
+  ("¿Cuál es el horario?","Todos los días, de 8:00 a 15:00 y de 17:00 a 22:00."),
+  ("¿La comida es vegetariana?","Principalmente. Todo en la carta es vegetariano excepto el sándwich de atún. Varios platos llevan huevo, yogur, queso, mantequilla o miel; pregúntanos por las opciones veganas."),
+  ("¿Qué incluye el menú del día?","Por S/ 40: sopa Ash Reshteh, un segundo, un acompañamiento, limonada y té persa con dátiles y nueces."),
+  ("¿Cómo reservo una mesa?","Escríbenos por WhatsApp al +51 914 674 782 con el día, la hora y el número de personas."),
+  ("¿Sirven desayuno?","Sí. Todos los desayunos están disponibles todo el día.")],
+ loc_h="Encuéntranos", loc="Una puerta azul con el número 197. El letrero de la puerta dice La Casa de Carmen.", showmap="Ver el mapa", maptitle="Mapa con la ubicación de Bah Bah Persian Garden",
+ contact_h="Contacto", addr_l="Dirección", hours_l="Horario", wa_l="Teléfono y WhatsApp", mail_l="Correo", social_l="Síguenos", rights="Cusco, Perú"),
+"fa": dict(
+ dir="rtl", locale="fa_IR", label="فارسی",
+ title="رستوران ایرانی در کوسکو | به‌به پرشین گاردن",
+ desc="غذای الهام‌گرفته از ایران و بیشتر گیاهی در حیاطی سرسبز در محله سان بلاس کوسکو، پرو. خورش، کباب عدس، دسرهای زعفرانی و چای. همه روزه باز است.",
+ nav=["معرفی","عکس‌ها","منو","نظرها","نشانی","تماس"], skip="رفتن به محتوای اصلی",
+ h1="به‌به، باغ ایرانی در قلب کوسکو", lead="غذای الهام‌گرفته از ایران و بیشتر گیاهی، دستپخت سرآشپز جی‌جی. خورش جاافتاده، زعفران، گلاب و یک قوری چای هل‌دار.",
+ reserve="رزرو در واتساپ", seemenu="دیدن منو", directions="مسیریابی", hours_short="همه روزه، ۸ صبح تا ۳ بعدازظهر و ۵ عصر تا ۱۰ شب",
+ intro_h="از در آبی وارد شوید", intro=[
+  "پشت درِ شماره ۱۹۷ خیابان کارمن آلتو، حیاطی سرپوشیده است با پیچک‌های سبز، رومیزی‌های بته‌جقه و موسیقی ایرانی.",
+  "به‌به همان چیزی است که وقتی طعمی به دل می‌نشیند می‌گوییم. صاحب رستوران، جهانشاه جاوید (جی‌جی)، سرآشپز گیاه‌خوار است.",
+  "آشپزی ما از ایران الهام گرفته و با پرو هماهنگ شده است. تقریباً همه چیز گیاهی است و عدس، لوبیا و سویا جای گوشت را گرفته‌اند. تنها استثنا ساندویچ ماهی تن است."],
+ sweets_h="زعفران، گلاب و خرما", sweets="شله‌زرد با زعفران و گلاب وارداتی، رنگینک، کلمپه یا کیک خرما و گردوی افسانه را امتحان کنید.",
+ photos_h="درون باغ", prev="عکس قبلی", next="عکس بعدی",
+ alts=dict(garden="میزهای باغ به‌به با پیچک، ریسه‌های نور و آویزهای رنگی",table="میز با رومیزی بته‌جقه روبه‌روی پیشخوان و در آبی",counter="پیشخوان با سماور مسی و گل تازه",stairs="میزی کنار گلدان‌ها و پله‌ها در به‌به",door="در آبی ورودی در کارمن آلتو ۱۹۷، سان بلاس"),
+ menu_h="منو", menu_note="منو به زبان انگلیسی است. قیمت‌ها به سول پرو (S/).", daily="Daily menu", pdf="دانلود منو (PDF)", back="صفحه قبل", fwd="صفحه بعد", jump="بخش‌های منو", cover="Menu",
+ rev_h="نظر مهمانان در گوگل", rev_note="گزیده‌ای از نظرهای عمومی گوگل به زبان اصلی (انگلیسی). امتیاز ۵ از ۱۳۸ نظر در ۲۸ نوامبر ۲۰۲۶.", rev_all="خواندن همه نظرها در گوگل",
+ faq_h="پیش از آمدن", faq=[
+  ("به‌به پرشین گاردن کجاست؟","خیابان کارمن آلتو، شماره ۱۹۷، محله سان بلاس، کوسکو."),
+  ("چه ساعت‌هایی باز است؟","همه روزه از ۸ صبح تا ۳ بعدازظهر و از ۵ عصر تا ۱۰ شب."),
+  ("آیا غذاها گیاهی است؟","بیشتر. همه غذاهای منو به‌جز ساندویچ ماهی تن گیاهی است. بعضی غذاها تخم‌مرغ، ماست، پنیر، کره یا عسل دارند؛ درباره گزینه‌های وگان از ما بپرسید."),
+  ("منوی روز شامل چیست؟","با ۴۰ سول: آش رشته، غذای اصلی، مخلفات، لیموناد و چای ایرانی با خرما و گردو."),
+  ("چطور میز رزرو کنم؟","روز، ساعت و تعداد مهمانان را به واتساپ ۷۸۲ ۶۷۴ ۹۱۴ ۵۱+ بفرستید."),
+  ("صبحانه هم دارید؟","بله. همه صبحانه‌ها در تمام روز سرو می‌شوند.")],
+ loc_h="ما را پیدا کنید", loc="یک در آبی با شماره ۱۹۷. روی در تابلوی La Casa de Carmen نصب است.", showmap="نمایش نقشه", maptitle="نقشه موقعیت به‌به پرشین گاردن",
+ contact_h="تماس با ما", addr_l="نشانی", hours_l="ساعت کار", wa_l="تلفن و واتساپ", mail_l="ایمیل", social_l="ما را دنبال کنید", rights="کوسکو، پرو"),
+}
+# Verbatim excerpts from the public Google reviews (checked 28 Nov 2026).
+REVIEWS = [
+ ("Dominick Santariga","What an amazing experience. The food was absolutely delicious. Please go try it yourself."),
+ ("Bill Chambers","What a gem to stumble onto in Cusco! Great Persian food, wonderful chef/proprietor and charming atmosphere."),
+ ("Theresa Lowther","I had the royal persian breakfast this morning. I especially loved the Tea, the Cheese and the fresh figs, as well as the bread..."),
+ ("Cameron Eshgh","Ordered the gormeh sabzi and I was pleasantly surprised by how good it was and how much I appreciated the soy."),
+ ("Zach Wilder","Really pleasant atmosphere. The courtyard felt very peaceful. My wife and I had a late dinner here after a long day of travel, and they made us feel so welcome and cozy."),
+ ("Lisa Westerman","Beautiful vegetarian food in a lovely, homely setting. The set menu was amazing value for money."),
+]
