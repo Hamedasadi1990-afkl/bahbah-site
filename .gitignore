@@ -1,3 +1,4 @@
 dist-preview/
 dist-live/
 __pycache__/
+.wrangler/

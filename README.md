@@ -5,11 +5,13 @@ One-page static site: English `/`, Spanish `/es/`, Farsi `/fa/`. No dependencies
 - `python3 build.py preview` -> `dist-preview/` (hidden from Google)
 - `python3 build.py live` -> `dist-live/` (indexable, with sitemap)
 
-## Cloudflare Pages
-| Project | Build command | Output directory | Domain |
-|---|---|---|---|
-| preview | `python3 build.py preview` | `dist-preview` | *.pages.dev only |
-| live | `python3 build.py live` | `dist-live` | bahbahrestaurant.com |
+## Cloudflare (Workers, connected to this repo)
+Settings are in `wrangler.jsonc`. Leave the build command empty.
+
+| Project | Deploy command | Domain |
+|---|---|---|
+| bahbah-preview | `npx wrangler deploy` | *.workers.dev only |
+| bahbah-live | `npx wrangler deploy --env live` | bahbahrestaurant.com |
 
 ## Editing
 - Text, FAQ, reviews: `content.py`
