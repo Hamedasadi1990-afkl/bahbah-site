@@ -136,5 +136,5 @@ if MODE == "preview":
     write("robots.txt", "User-agent: *\nDisallow: /\n"); write("_headers", "/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n")
 else:
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/style.css\n  Cache-Control: public, max-age=3600\n/assets/*\n  Cache-Control: public, max-age=604800\n")
+    write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/style.css\n  Cache-Control: public, max-age=3600\n/assets/*\n  Cache-Control: public, max-age=604800\nhttps://:worker.:account.workers.dev/*\n  X-Robots-Tag: noindex\n")
 print("built", MODE, "->", OUT)

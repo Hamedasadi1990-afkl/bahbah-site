@@ -5,13 +5,10 @@ One-page static site: English `/`, Spanish `/es/`, Farsi `/fa/`. No dependencies
 - `python3 build.py preview` -> `dist-preview/` (hidden from Google)
 - `python3 build.py live` -> `dist-live/` (indexable, with sitemap)
 
-## Cloudflare (Workers, connected to this repo)
-Settings are in `wrangler.jsonc`. Leave the build command empty.
-
-| Project | Deploy command | Domain |
-|---|---|---|
-| bahbah-site (preview) | `npx wrangler deploy` | *.workers.dev only |
-| bahbah-live | `npx wrangler deploy --env live` | bahbahrestaurant.com |
+## Hosting (Cloudflare Workers, connected to this repo)
+- Push to `main` = live deploy. Settings are in `wrangler.jsonc`. Build command empty, deploy command `npx wrangler deploy`.
+- Domains: bahbahrestaurant.com and www. The workers.dev address is set to noindex.
+- Local check before pushing: `python3 build.py preview`, then serve `dist-preview/`.
 
 ## Editing
 - Text, FAQ, reviews: `content.py`

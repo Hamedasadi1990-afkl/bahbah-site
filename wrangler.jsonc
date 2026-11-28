@@ -1,14 +1,7 @@
-// Cloudflare Workers static hosting. `npx wrangler deploy` = preview, `npx wrangler deploy --env live` = live.
+// Cloudflare Workers static hosting. A push to main builds and deploys the live site.
 {
   "name": "bahbah-site",
   "compatibility_date": "2026-11-01",
-  "build": { "command": "python3 build.py preview" },
-  "assets": { "directory": "./dist-preview", "not_found_handling": "404-page" },
-  "env": {
-    "live": {
-      "name": "bahbah-live",
-      "build": { "command": "python3 build.py live" },
-      "assets": { "directory": "./dist-live", "not_found_handling": "404-page" }
-    }
-  }
+  "build": { "command": "python3 build.py live" },
+  "assets": { "directory": "./dist-live", "not_found_handling": "404-page" }
 }
