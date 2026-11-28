@@ -1,6 +1,6 @@
 // Cloudflare Workers static hosting. `npx wrangler deploy` = preview, `npx wrangler deploy --env live` = live.
 {
-  "name": "bahbah-preview",
+  "name": "bahbah-site",
   "compatibility_date": "2026-11-01",
   "build": { "command": "python3 build.py preview" },
   "assets": { "directory": "./dist-preview", "not_found_handling": "404-page" },

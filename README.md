@@ -10,7 +10,7 @@ Settings are in `wrangler.jsonc`. Leave the build command empty.
 
 | Project | Deploy command | Domain |
 |---|---|---|
-| bahbah-preview | `npx wrangler deploy` | *.workers.dev only |
+| bahbah-site (preview) | `npx wrangler deploy` | *.workers.dev only |
 | bahbah-live | `npx wrangler deploy --env live` | bahbahrestaurant.com |
 
 ## Editing
