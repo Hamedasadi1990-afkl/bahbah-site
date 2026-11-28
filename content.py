@@ -9,7 +9,7 @@ T = {
  h1="A Persian garden in San Blas, Cusco", lead="Persian-inspired, mainly vegetarian food, cooked by chef JJ. Come for slow stews, saffron, rose water and a pot of cardamom tea.",
  reserve="Reserve on WhatsApp", seemenu="Read the menu", directions="Get directions", hours_short="Every day, 8 am to 3 pm and 5 to 10 pm",
  intro_h="Come in through the blue door", intro=[
-  "Behind the door at Carmen Alto 197 is a covered courtyard with climbing plants, patterned tablecloths and Persian music.",
+  "Behind the door at Carmen Alto 197 is a covered courtyard with climbing plants and patterned tablecloths.",
   "The name is what Persians say when something is a delight: bah bah. Our owner, Jahanshah Javid, known as JJ, is a vegetarian chef.",
   "The cooking is inspired by Iran and adapted to Peru. Almost everything is vegetarian, with lentils, beans and soy in place of meat. The one exception is a tuna sandwich."],
  sweets_h="Saffron, rose water and dates", sweets="Try Sholeh Zard, a saffron rice dessert made with imported saffron and rose water, Ranginak date truffles, Kolompeh cookies, or Afsaneh's date and walnut cake.",
@@ -34,7 +34,7 @@ T = {
  h1="Un jardín persa en San Blas, Cusco", lead="Comida de inspiración persa, principalmente vegetariana, preparada por el chef JJ. Guisos a fuego lento, azafrán, agua de rosas y té con cardamomo.",
  reserve="Reservar por WhatsApp", seemenu="Ver la carta", directions="Cómo llegar", hours_short="Todos los días, de 8:00 a 15:00 y de 17:00 a 22:00",
  intro_h="Entra por la puerta azul", intro=[
-  "Detrás de la puerta de Carmen Alto 197 hay un patio techado con enredaderas, manteles estampados y música persa.",
+  "Detrás de la puerta de Carmen Alto 197 hay un patio techado con enredaderas y manteles estampados.",
   "El nombre es lo que dicen los persas cuando algo es una delicia: bah bah. El dueño, Jahanshah Javid, conocido como JJ, es un chef vegetariano.",
   "La cocina se inspira en Irán y se adapta al Perú. Casi todo es vegetariano, con lentejas, frijoles y soya en lugar de carne. La única excepción es un sándwich de atún."],
  sweets_h="Azafrán, agua de rosas y dátiles", sweets="Prueba el Sholeh Zard, un postre de arroz con azafrán y agua de rosas importados, las trufas de dátil Ranginak, las galletas Kolompeh o la torta de dátiles y nueces de Afsaneh.",
@@ -59,7 +59,7 @@ T = {
  h1="به‌به، باغ ایرانی در قلب کوسکو", lead="غذای الهام‌گرفته از ایران و بیشتر گیاهی، دستپخت سرآشپز جی‌جی. خورش جاافتاده، زعفران، گلاب و یک قوری چای هل‌دار.",
  reserve="رزرو در واتساپ", seemenu="دیدن منو", directions="مسیریابی", hours_short="همه روزه، ۸ صبح تا ۳ بعدازظهر و ۵ عصر تا ۱۰ شب",
  intro_h="از در آبی وارد شوید", intro=[
-  "پشت درِ شماره ۱۹۷ خیابان کارمن آلتو، حیاطی سرپوشیده است با پیچک‌های سبز، رومیزی‌های بته‌جقه و موسیقی ایرانی.",
+  "پشت درِ شماره ۱۹۷ خیابان کارمن آلتو، حیاطی سرپوشیده است با پیچک‌های سبز و رومیزی‌های بته‌جقه.",
   "به‌به همان چیزی است که وقتی طعمی به دل می‌نشیند می‌گوییم. صاحب رستوران، جهانشاه جاوید (جی‌جی)، سرآشپز گیاه‌خوار است.",
   "آشپزی ما از ایران الهام گرفته و با پرو هماهنگ شده است. تقریباً همه چیز گیاهی است و عدس، لوبیا و سویا جای گوشت را گرفته‌اند. تنها استثنا ساندویچ ماهی تن است."],
  sweets_h="زعفران، گلاب و خرما", sweets="شله‌زرد با زعفران و گلاب وارداتی، رنگینک، کلمپه یا کیک خرما و گردوی افسانه را امتحان کنید.",
