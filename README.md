@@ -16,3 +16,4 @@ One-page static site: English `/`, Spanish `/es/`, Farsi `/fa/`. No dependencies
 - Menu and prices: `menu_data.py`, then replace the PDFs in `assets/menu/` (same file names)
 - Photos: `assets/img/<name>-480.webp` and `-896.webp`
 - Address, phone, social links: top of `build.py`
+- Boteh jegheh ornaments, patterns and photo frame: `boteh.py`
