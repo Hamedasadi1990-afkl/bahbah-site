@@ -6,7 +6,7 @@ T = {
  title="Persian Restaurant in San Blas, Cusco | Bah Bah Persian Garden",
  desc="Persian-inspired, mainly vegetarian food in a garden courtyard in San Blas, Cusco. Stews, lentil kabab, saffron desserts and tea. Open daily. Reserve on WhatsApp.",
  nav=["Introduction","Photos","Menu","Reviews","Location","Contact"], skip="Skip to content",
- h1="A Persian garden in San Blas, Cusco", lead="Persian-inspired, mainly vegetarian food, cooked by chef JJ. Come for slow stews, saffron, rose water and a pot of cardamom tea.",
+ h1="A Persian garden in San Blas, Cusco", lead="Persian-inspired vegetarian/vegan food. Come for slow stews, saffron, rose water and a pot of black tea.",
  reserve="Reserve on WhatsApp", seemenu="Read the menu", directions="Get directions", hours_short="Every day, 8 am to 3 pm and 5 to 10 pm",
  intro_h="Come in through the blue door", intro=[
   "Behind the door at Carmen Alto 197 is a covered courtyard with climbing plants and patterned tablecloths.",
@@ -31,7 +31,7 @@ T = {
  title="Restaurante persa en San Blas, Cusco | Bah Bah Persian Garden",
  desc="Comida de inspiración persa, principalmente vegetariana, en un patio jardín de San Blas, Cusco. Guisos, kabab de lentejas, postres con azafrán y té. Abierto todos los días.",
  nav=["Presentación","Fotos","Carta","Reseñas","Ubicación","Contacto"], skip="Ir al contenido",
- h1="Un jardín persa en San Blas, Cusco", lead="Comida de inspiración persa, principalmente vegetariana, preparada por el chef JJ. Guisos a fuego lento, azafrán, agua de rosas y té con cardamomo.",
+ h1="Un jardín persa en San Blas, Cusco", lead="Comida vegetariana/vegana de inspiración persa. Ven por los guisos a fuego lento, el azafrán, el agua de rosas y una tetera de té negro.",
  reserve="Reservar por WhatsApp", seemenu="Ver la carta", directions="Cómo llegar", hours_short="Todos los días, de 8:00 a 15:00 y de 17:00 a 22:00",
  intro_h="Entra por la puerta azul", intro=[
   "Detrás de la puerta de Carmen Alto 197 hay un patio techado con enredaderas y manteles estampados.",
@@ -56,7 +56,7 @@ T = {
  title="رستوران ایرانی در کوسکو | به‌به پرشین گاردن",
  desc="غذای الهام‌گرفته از ایران و بیشتر گیاهی در حیاطی سرسبز در محله سان بلاس کوسکو، پرو. خورش، کباب عدس، دسرهای زعفرانی و چای. همه روزه باز است.",
  nav=["معرفی","عکس‌ها","منو","نظرها","نشانی","تماس"], skip="رفتن به محتوای اصلی",
- h1="به‌به، باغ ایرانی در قلب کوسکو", lead="غذای الهام‌گرفته از ایران و بیشتر گیاهی، دستپخت سرآشپز جی‌جی. خورش جاافتاده، زعفران، گلاب و یک قوری چای هل‌دار.",
+ h1="به‌به، باغ ایرانی در قلب کوسکو", lead="غذای گیاهی/وگانِ الهام‌گرفته از ایران. خورش جاافتاده، زعفران، گلاب و یک قوری چای سیاه.",
  reserve="رزرو در واتساپ", seemenu="دیدن منو", directions="مسیریابی", hours_short="همه روزه، ۸ صبح تا ۳ بعدازظهر و ۵ عصر تا ۱۰ شب",
  intro_h="از در آبی وارد شوید", intro=[
   "پشت درِ شماره ۱۹۷ خیابان کارمن آلتو، حیاطی سرپوشیده است با پیچک‌های سبز و رومیزی‌های بته‌جقه.",
