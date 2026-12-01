@@ -126,6 +126,8 @@ def write(path, text):
 
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets")); shutil.copy(os.path.join(ROOT, "style.css"), OUT)
+import glob
+for _f in glob.glob(os.path.join(ROOT, "google*.html")): shutil.copy(_f, OUT)  # Google Search Console verification files go in the site root
 for n, s in boteh.files().items(): write("assets/img/" + n, s)
 JS = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
 for lang, p in PATH.items(): write(p, page(lang, JS))
