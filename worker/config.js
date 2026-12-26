@@ -8,7 +8,7 @@ const slots = (from, to) => {
 export const C = {
   SITE: "https://bahbahrestaurant.com",
   FROM: "Bah Bah Persian Garden <reservations@bahbahrestaurant.com>",
-  REPLY_TO: "info@bahbahrestaurant.com",
+  REPLY_TO: "jj@iroon.com",
   WHATSAPP: "https://wa.me/51914674782",
   PHONE: "+51 914 674 782",
   OWNER_TO: ["jj@iroon.com"],
