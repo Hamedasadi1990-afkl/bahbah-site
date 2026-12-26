@@ -118,3 +118,14 @@ html[dir=rtl] .social{text-align:right}
  .dock .btn{flex:1;padding:10px 8px;font-size:.92rem}.foot{padding-bottom:100px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.book.anim .leaf,.book.anim .page{transition:none!important}}
+/* booking */
+.rsv{padding:28px 0 60px}.rsv h1{font:700 2.2rem/1.15 var(--head);margin:10px 0 12px;color:var(--green)}.rsv .lead{margin:0 0 24px;color:var(--ink)}
+.rform{display:grid;gap:16px}.rform label{display:grid;gap:6px;font-weight:700;color:var(--green)}
+.rform input,.rform select,.rform textarea{font:inherit;font-weight:400;color:var(--ink);padding:11px 12px;border:2px solid #9db8b4;border-radius:6px;background:#fff;width:100%;box-sizing:border-box;min-height:46px}
+.rform input:focus,.rform select:focus,.rform textarea:focus{outline:3px solid var(--saffron);outline-offset:1px;border-color:var(--green)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rform small{font-weight:400;color:#47625f}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.hint{color:#47625f;margin:0;min-height:1.2em}.rform .btns{margin:6px 0 0}.rform button.btn{cursor:pointer;font:inherit;font-weight:700}.rform .btn.line{color:var(--green)}.rform button:disabled{opacity:.7;cursor:default}
+.rout:empty{display:none}.rout{padding:14px 16px;border-radius:6px;font-weight:700}.rout.ok{background:#e3f1e8;color:#14532d;border:2px solid #2f7d4b}.rout.bad{background:#f8e6e9;color:#6b1626;border:2px solid var(--anar)}
+@media(max-width:480px){.f2{grid-template-columns:1fr}}
+@media(max-width:699px){.dock .btn{padding:10px 4px;font-size:.85rem}}

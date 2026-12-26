@@ -4,6 +4,7 @@ Usage: python3 build.py preview|live  ->  dist-preview/ or dist-live/   (standar
 import os, sys, json, shutil, html
 import boteh
 from content import T, REVIEWS, NAV
+from reserve_content import RS, RPATH, SLOTS
 from menu_data import SECTIONS, DAILY, DAILY_PRICE
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "preview"
@@ -63,7 +64,8 @@ def schema(lang):
     biz = {"@context": "https://schema.org", "@type": "Restaurant", "@id": SITE + "/#restaurant", "name": NAME, "alternateName": ["Bah Bah", NAME_FA],
       "url": SITE + "/", "image": SITE + "/assets/img/og.jpg", "logo": SITE + "/assets/img/logo-green.webp", "telephone": TEL, "email": MAIL,
       "description": T[lang]["desc"], "servesCuisine": ["Persian", "Iranian", "Vegetarian"], "priceRange": "S/ 20-40", "currenciesAccepted": "PEN",
-      "acceptsReservations": True, "founder": {"@type": "Person", "name": "Jahanshah Javid", "alternateName": "JJ"},
+      "acceptsReservations": SITE + RPATH[lang],
+      "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": SITE + RPATH[lang], "inLanguage": lang, "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]}, "result": {"@type": "FoodEstablishmentReservation"}}, "founder": {"@type": "Person", "name": "Jahanshah Javid", "alternateName": "JJ"},
       "address": {"@type": "PostalAddress", "streetAddress": STREET, "addressLocality": "Cusco", "addressRegion": "Cusco", "postalCode": "08000", "addressCountry": "PE"},
       "geo": {"@type": "GeoCoordinates", "latitude": LAT, "longitude": LNG}, "hasMap": MAPS, "sameAs": list(SOCIAL.values()),
       "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": days, "opens": o, "closes": c} for o, c in (("08:00","15:00"),("17:00","22:00"))],
@@ -101,7 +103,7 @@ def page(lang, js):
 <div class="langs">{langs}</div></div><nav aria-label="{e(t["nav"][0])}">{nav}</nav></header>
 <main id="main">
 <section id="intro" class="hero"><div class="wrap heroin"><div class="herotext"><img class="herologo" src="/assets/img/logo-white.webp" alt="{NAME}" width="600" height="540">
-<h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p><p class="btns"><a class="btn pri" href="{WA}" rel="noopener">{t["reserve"]}</a><a class="btn" href="#menu">{t["seemenu"]}</a></p><p class="hrs">{t["hours_short"]}</p></div>
+<h1>{e(t["h1"])}</h1><p class="lead">{e(t["lead"])}</p><p class="btns"><a class="btn pri" href="{RPATH[lang]}">{RS[lang]["book"]}</a><a class="btn" href="{WA}" rel="noopener">{t["reserve"]}</a><a class="btn" href="#menu">{t["seemenu"]}</a></p><p class="hrs">{t["hours_short"]}</p></div>
 <div class="heroart">{boteh.frame("/assets/img/garden-896.webp", e(t["alts"]["garden"]), "heroclip")}<img class="mini" src="/assets/img/boteh-gold.svg" alt="" width="100" height="142"></div></div></section>
 <div class="band" aria-hidden="true"></div>
 <section class="story"><div class="wrap two"><div class="doorart">{img("door", t["alts"]["door"], "(max-width:800px) 70vw, 360px")}</div><div><h2>{t["intro_h"]}</h2>{"".join(f"<p>{e(p)}</p>" for p in t["intro"])}<h3>{t["sweets_h"]}</h3><p>{e(t["sweets"])}</p></div></div></section>
@@ -114,10 +116,52 @@ def page(lang, js):
 <div class="mapbox" id="mapbox"><img src="/assets/img/mark-green.webp" alt="" width="600" height="430" loading="lazy"><button type="button" class="btn line" id="mapbtn" data-src="{EMBED}" data-title="{e(t["maptitle"])}">{t["showmap"]}</button></div></div></section>
 <section class="faq"><div class="wrap narrow"><h2>{t["faq_h"]}</h2>{faq}</div></section>
 <section id="contact" class="contact"><div class="wrap narrow"><h2>{t["contact_h"]}</h2><dl><dt>{t["addr_l"]}</dt><dd><a href="{MAPS}" rel="noopener"><bdi dir="ltr">{STREET}, Cusco</bdi></a></dd><dt>{t["hours_l"]}</dt><dd>{t["hours_short"]}</dd><dt>{t["wa_l"]}</dt><dd>{phone}</dd><dt>{t["mail_l"]}</dt><dd><a href="mailto:{MAIL}"><bdi dir="ltr">{MAIL}</bdi></a></dd><dt>{t["social_l"]}</dt><dd class="social" dir="ltr">{social}</dd></dl>
-<p class="btns"><a class="btn pri" href="{WA}" rel="noopener">{t["reserve"]}</a></p></div></section>
+<p class="btns"><a class="btn pri" href="{RPATH[lang]}">{RS[lang]["book"]}</a><a class="btn" href="{WA}" rel="noopener">{t["reserve"]}</a></p></div></section>
 </main><div class="band" aria-hidden="true"></div><footer class="foot"><img src="/assets/img/mark-white.webp" alt="" width="90" height="64" loading="lazy"><p>&copy; 2026 {brandname}. {t["rights"]}.</p></footer>
-<div class="dock"><a class="btn pri" href="{WA}" rel="noopener">{t["reserve"]}</a><a class="btn" href="{DIR}" rel="noopener">{t["directions"]}</a></div>
+<div class="dock"><a class="btn pri" href="{RPATH[lang]}">{RS[lang]["book"]}</a><a class="btn" href="{WA}" rel="noopener">WhatsApp</a><a class="btn" href="{DIR}" rel="noopener">{t["directions"]}</a></div>
 <script>{js}</script></body></html>'''
+
+def reserve_page(lang):
+    t = T[lang]; r = RS[lang]; fa = lang == "fa"
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{p}">' for l, p in RPATH.items()) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{RPATH["en"]}">'
+    fonts = (["markazi-text-arabic-700", "vazirmatn-arabic-400"] if fa else ["alegreya-latin-700", "alegreya-sans-latin-400"])
+    pre = "".join(f'<link rel="preload" href="/assets/fonts/{f}-normal.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts)
+    robots = "noindex,nofollow" if MODE == "preview" else "index,follow"
+    langs = "".join(f'<a href="{RPATH[l]}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == lang else "") + f'>{T[l]["label"]}</a>' for l in RPATH)
+    nav = "".join(f'<a href="{PATH[lang]}#{i}">{e(n)}</a>' for i, n in zip(NAV, t["nav"]))
+    brandname = NAME_FA if fa else NAME
+    times = "".join(f'<option value="{s}">{s}</option>' for s in SLOTS)
+    parties = "".join(f'<option value="{n}"' + (' selected' if n == 2 else '') + f'>{n}</option>' for n in range(1, 13))
+    langopts = "".join(f'<option value="{l}"' + (' selected' if l == lang else '') + f'>{T[l]["label"]}</option>' for l in ("en", "es", "fa"))
+    rs = {k: r[k] for k in ("pick_date", "loading", "instant", "approval", "none", "fail", "sending", "send", "sent")}
+    rs["lang"] = lang
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": r["title"], "url": SITE + RPATH[lang], "inLanguage": lang, "isPartOf": {"@type": "WebSite", "url": SITE + "/"}, "about": {"@id": SITE + "/#restaurant"}}
+    return f'''<!doctype html>
+<html lang="{lang}" dir="{t["dir"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(r["title"])}</title><meta name="description" content="{e(r["desc"])}"><meta name="robots" content="{robots}">
+<link rel="canonical" href="{SITE}{RPATH[lang]}">{alts}
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{e(r["title"])}"><meta property="og:description" content="{e(r["desc"])}"><meta property="og:url" content="{SITE}{RPATH[lang]}"><meta property="og:image" content="{SITE}/assets/img/og.jpg">
+<meta name="theme-color" content="#0b383f"><link rel="icon" href="/assets/img/icon.png">{pre}<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head><body>
+<header class="top"><div class="bar"><a class="brand" href="{PATH[lang]}"><img src="/assets/img/mark-white.webp" alt="" width="52" height="36"><span>{brandname if fa else "Bah Bah"}</span></a>
+<div class="langs">{langs}</div></div><nav aria-label="{e(t["nav"][0])}">{nav}</nav></header>
+<main id="main"><section class="rsv"><div class="wrap narrow"><h1>{e(r["h1"])}</h1><p class="lead">{e(r["lead"])}</p>
+<form id="rform" class="rform" method="post" action="/api/reserve" novalidate>
+<input type="hidden" name="lang" value="{lang}">
+<div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="f2"><label>{e(r["date"])}<input type="date" name="date" id="rdate" required></label>
+<label>{e(r["party"])}<select name="party" id="rparty" required>{parties}</select></label></div>
+<label>{e(r["time"])}<select name="time" id="rtime" required>{times}</select></label>
+<p id="rhint" class="hint">{e(r["noscript"])}</p>
+<label>{e(r["name"])}<input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+<label>{e(r["email"])}<input type="email" name="email" autocomplete="email" maxlength="120" required><small>{e(r["email_help"])}</small></label>
+<label>{e(r["phone"])}<input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+<label>{e(r["lang_l"])}<select name="lang_mail" id="rlang">{langopts}</select></label>
+<label>{e(r["notes"])}<textarea name="notes" rows="3" maxlength="500"></textarea></label>
+<p class="btns"><button class="btn pri" type="submit" id="rsend">{e(r["send"])}</button><a class="btn line" href="{WA}" rel="noopener">{e(r["wa"])}</a></p>
+<div id="rout" class="rout" role="status" aria-live="polite"></div></form>
+<p class="hint">{e(r["hours"])}</p><p><a href="{PATH[lang]}">{e(r["back"])}</a></p></div></section></main>
+<div class="band" aria-hidden="true"></div><footer class="foot"><img src="/assets/img/mark-white.webp" alt="" width="90" height="64" loading="lazy"><p>&copy; 2026 {brandname}. {t["rights"]}.</p></footer>
+<script>window.RS={json.dumps(rs, ensure_ascii=False)};{RJS}</script></body></html>'''
 
 def write(path, text):
     fp = os.path.join(OUT, path.lstrip("/"))
@@ -130,10 +174,29 @@ import glob
 for _f in glob.glob(os.path.join(ROOT, "google*.html")): shutil.copy(_f, OUT)  # Google Search Console verification files go in the site root
 for n, s in boteh.files().items(): write("assets/img/" + n, s)
 JS = open(os.path.join(ROOT, "site.js"), encoding="utf-8").read()
+RJS = open(os.path.join(ROOT, "reserve.js"), encoding="utf-8").read()
 for lang, p in PATH.items(): write(p, page(lang, JS))
+for lang, p in RPATH.items(): write(p, reserve_page(lang))
 write("404.html", '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | ' + NAME + '</title><link rel="stylesheet" href="/style.css"></head><body><main class="hero"><div class="wrap narrow"><h1>Page not found</h1><p class="btns"><a class="btn pri" href="/">Home</a><a class="btn" href="/es/">Inicio</a><a class="btn" href="/fa/">خانه</a></p></div></main></body></html>')
 alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{p}"/>' for l, p in PATH.items()) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
-write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(f"<url><loc>{SITE}{p}</loc>{alts}</url>" for p in PATH.values()) + "</urlset>")
+ralts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{p}"/>' for l, p in RPATH.items()) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{RPATH["en"]}"/>'
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + "".join(f"<url><loc>{SITE}{p}</loc>{alts}</url>" for p in PATH.values()) + "".join(f"<url><loc>{SITE}{p}</loc>{ralts}</url>" for p in RPATH.values()) + "</urlset>")
+write("llms.txt", f"""# Bah Bah Persian Garden
+> Persian-inspired, mainly vegetarian restaurant at Calle Carmen Alto 197, San Blas, Cusco, Peru. Open daily 08:00-15:00 and 17:00-22:00 (America/Lima, UTC-5). Phone/WhatsApp {PHONE}.
+
+## Book a table
+Page for people: {SITE}/reserve/ (Spanish {SITE}/es/reservar/, Farsi {SITE}/fa/reserve/).
+Parties of 1 to 4 are confirmed instantly by email when the slot has room. Parties of 5 to 12 need the owner's confirmation by email (usually within 2 hours). More than 12: use WhatsApp.
+Booking times: every 30 minutes, 08:00-14:00 and 17:00-21:00, at least 2 hours ahead and up to 60 days ahead. 12 seats per slot.
+
+API (no key needed):
+- GET {SITE}/api/availability?date=YYYY-MM-DD&party=N  -> JSON with slots [{{time, mode: "instant" | "owner_confirms", seats_left}}]
+- POST {SITE}/api/reserve  (JSON or form) fields: date (YYYY-MM-DD), time (HH:MM), party (1-12), name, email (required), phone, notes, lang (en|es|fa)
+  -> JSON {{ok, status: "auto_confirmed" | "pending", id, message}}. The guest receives the confirmation by email. Ask the guest for their real email and name before booking.
+
+## Menu and details
+{SITE}/ , {SITE}/es/ , {SITE}/fa/
+""")
 if MODE == "preview":
     write("robots.txt", "User-agent: *\nDisallow: /\n"); write("_headers", "/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n")
 else:
