@@ -1,7 +1,12 @@
-// Cloudflare Workers static hosting. A push to main builds and deploys the live site.
+// Cloudflare Worker: static site + booking API (/api/*). A push to main builds and deploys everything.
 {
   "name": "bahbah-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "build": { "command": "python3 build.py live" },
-  "assets": { "directory": "./dist-live", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist-live", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "BOOKINGS", "class_name": "Bookings" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bookings"] }],
+  "triggers": { "crons": ["0 12 * * *"] },
+  "observability": { "enabled": true }
 }
