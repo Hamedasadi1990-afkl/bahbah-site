@@ -17,7 +17,7 @@ export const C = {
   UTC_OFFSET_MIN: -300,                  // Peru time, no daylight saving
   SLOTS: [...slots(8 * 60, 14 * 60), ...slots(17 * 60, 21 * 60)], // open 8-15 and 17-22, last booking 1 hour before closing
   CAPACITY: 12,                          // seats
-  STAY_MINUTES: 30,                      // 30 = capacity applies per time slot. Use 90 to count a 90-minute stay across neighbouring slots.
+  STAY_MINUTES: 90,                      // 30 = capacity applies per time slot. Use 90 to count a 90-minute stay across neighbouring slots.
   AUTO_MAX_PARTY: 4,                     // 1 to 4 guests: confirmed instantly
   MAX_PARTY: 12,                         // 5 to 12 guests: the owner confirms by email
   LEAD_MINUTES: 120,                     // same-day bookings need this much notice
